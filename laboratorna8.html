@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР №8 – В кого більше число</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        #game-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 130px;
+        }
+
+        .title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding: 5px 15px;
+            border-radius: 10px;
+            background-color: #00a8ff;
+            color: white;
+        }
+
+        .score {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .number-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            background-color: #ffe600;
+        }
+
+        #generate-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            background-color: #00ff00;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>В кого більше число</h1>
+<p>Гра триває до 3 перемог. Перемагає той, у кого першим буде 3 бали.</p>
+
+<div id="game-container">
+    <div class="player">
+        <div class="title" id="user-title">User</div>
+        <div class="score">Рахунок: <span id="user-score">0</span></div>
+        <div class="number-circle" id="user-number">-</div>
+    </div>
+
+    <button id="generate-btn">Generate</button>
+
+    <div class="player">
+        <div class="title">Computer</div>
+        <div class="score">Рахунок: <span id="computer-score">0</span></div>
+        <div class="number-circle" id="computer-number">-</div>
+    </div>
+</div>
+
+<div id="status"></div>
+
+<script>
+    let userScore = 0;
+    let computerScore = 0;
+    const maxWins = 3;
+
+    const userTitle = document.getElementById("user-title");
+    const userScoreSpan = document.getElementById("user-score");
+    const computerScoreSpan = document.getElementById("computer-score");
+    const userNumberSpan = document.getElementById("user-number");
+    const computerNumberSpan = document.getElementById("computer-number");
+    const statusDiv = document.getElementById("status");
+    const generateBtn = document.getElementById("generate-btn");
+
+    window.onload = function () {
+        let name = prompt("Введіть, будь ласка, ваше ім'я:", "User");
+        if (!name || name.trim() === "") {
+            name = "User";
+        }
+        userTitle.textContent = name;
+    };
+
+    function playRound() {
+    
+        const userNumber = Math.floor(Math.random() * 10) + 1;
+        const computerNumber = Math.floor(Math.random() * 10) + 1;
+
+        userNumberSpan.textContent = userNumber;
+        computerNumberSpan.textContent = computerNumber;
+
+        if (userNumber > computerNumber) {
+            userScore++;
+            statusDiv.textContent = "Цей раунд винрав користувач.";
+        } else if (computerNumber > userNumber) {
+            computerScore++;
+            statusDiv.textContent = "Цей раунд виграв комп'ютер.";
+        } else {
+            statusDiv.textContent = "Нічия! Бали не нараховано.";
+        }
+
+        userScoreSpan.textContent = userScore;
+        computerScoreSpan.textContent = computerScore;
+
+        if (userScore === maxWins || computerScore === maxWins) {
+            let winner =
+                userScore === maxWins ? "Користувач" : "Комп'ютер";
+            statusDiv.textContent = "Гру завершено. Переможець: " + winner + "!";
+            generateBtn.disabled = true;
+            generateBtn.textContent = "Гру завершено";
+        }
+    }
+
+    generateBtn.addEventListener("click", playRound);
+</script>
+
+</body>
+</html>
